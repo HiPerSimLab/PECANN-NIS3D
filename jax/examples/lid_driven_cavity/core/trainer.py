@@ -1,4 +1,4 @@
-"""Training loop with timing and accuracy logs (JAX, App. C).
+"""Training loop with timing and accuracy logs (JAX).
 
 The epochs run in chunks of RECORD_EVERY inside one compiled lax.scan; between
 chunks Python writes:

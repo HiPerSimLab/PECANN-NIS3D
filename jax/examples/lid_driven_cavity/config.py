@@ -1,4 +1,4 @@
-"""Settings of the App. C scaling study: the lid-driven cavity at Re = 2500 (Sec. 3.1) in JAX/Flax.
+"""Settings of the lid-driven cavity at Re = 2500 in JAX/Flax.
 
 The physical and PECANN settings are those of the PyTorch cavity example; the L-BFGS block sets up
 optax.lbfgs to follow torch.optim.LBFGS.

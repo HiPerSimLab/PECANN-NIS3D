@@ -1,57 +1,47 @@
-"""App. C scaling study (JAX): lid-driven cavity at Re = 2500 with three point sets, 1e5 epochs each.
+"""Lid-driven cavity at Re = 2500 in JAX, one trial per call.
 
-    python main.py          # the three point sets one after another
-    sbatch run.slurm        # one array task per point set (0, 1, 2)
+    python main.py --trial 1       # 20000 interior points and 256 per edge, 1e5 epochs
+    sbatch run.slurm               # trials 1-5
 
-Each run trains with core.trainer (timings/, diag/, logs/) and is then post-processed once, outside
-every timed interval (post.py: accuracy against Erturk et al. and the figures).
+Each trial has its own network initialisation and interior points. It trains with core.trainer (timings/,
+diag/, logs/) and is then post-processed once, outside every timed interval (post.py: accuracy against
+Erturk et al. and the figures). File names carry the point set and the trial, e.g. dom20000_bc256_t2
+(trial 1 has no suffix).
 """
 from nis3d_jax.io_utils import enable_x64
 enable_x64()
 
+import argparse
 import os
 import sys
 
 from config import Config
 from core import Trainer
 from nis3d_jax.io_utils import ensure_dirs, default_device
-
-# (n_dom, n_bc per side): the Sec. 3.1 set and its half and quarter
-CONFIGS = [(5000, 64), (10000, 128), (20000, 256)]
-BENCH_EPOCHS = 100_000
-
-
-def make_cfg(n_dom, n_bc):
-    cfg = Config()
-    cfg.n_dom, cfg.n_bc = n_dom, n_bc
-    cfg.epochs = BENCH_EPOCHS
-    return cfg
-
-
-def run_one(n_dom, n_bc):
-    cfg = make_cfg(n_dom, n_bc)
-    ensure_dirs(cfg)
-    print(f"\n===== n_dom={n_dom}, n_bc={n_bc}, epochs={cfg.epochs} =====", flush=True)
-    Trainer(cfg).run()
-    print(f"\n--- post-processing dom{n_dom}_bc{n_bc} (untimed) ---", flush=True)
-    import post
-    post.post_one(n_dom, n_bc)
+from tags import run_tag
 
 
 def main():
-    print("device:", default_device(), flush=True)
-    task = os.environ.get("SLURM_ARRAY_TASK_ID")
-    if task is not None:
-        i = int(task)
-        if not 0 <= i < len(CONFIGS):
-            sys.exit(f"SLURM_ARRAY_TASK_ID={i} out of range 0..{len(CONFIGS)-1}")
-        n_dom, n_bc = CONFIGS[i]
-        print(f"array task {i} -> (n_dom={n_dom}, n_bc={n_bc})", flush=True)
-        run_one(n_dom, n_bc)
-    else:
-        for n_dom, n_bc in CONFIGS:
-            run_one(n_dom, n_bc)
-    print("\nDONE", flush=True)
+    d = Config()
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--trial", type=int, required=True, help="trial number, e.g. $SLURM_ARRAY_TASK_ID")
+    p.add_argument("--n_interior", type=int, default=d.n_dom, help="interior points")
+    p.add_argument("--n_per_edge", type=int, default=d.n_bc, help="boundary points per edge")
+    p.add_argument("--epochs", type=int, default=d.epochs)
+    p.add_argument("--overwrite", action="store_true", help="replace the files of an earlier run")
+    args = p.parse_args()
+
+    tag = run_tag(args.n_interior, args.n_per_edge, args.trial)
+    if os.path.exists(f"timings/timing_{tag}.dat") and not args.overwrite:
+        sys.exit(f"{tag} has already been run (use --overwrite to replace it)")
+
+    cfg = Config(n_dom=args.n_interior, n_bc=args.n_per_edge, epochs=args.epochs)
+    ensure_dirs(cfg)
+    print(f"device {default_device()}   {tag}   epochs {cfg.epochs}", flush=True)
+    Trainer(cfg).run_trial(args.trial)
+
+    import post
+    post.post_one(cfg.n_dom, cfg.n_bc, args.trial)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""nis3d_jax: the parts shared by the two JAX cases (App. C scaling study, backward-facing step).
+"""nis3d_jax: the parts shared by the two JAX cases (lid-driven cavity, backward-facing step).
 
 - networks.py     NavierStokesNet (Flax) with the modified Fourier feature layer
 - pecann_capu.py  one PECANN-CAPU epoch: augmented Lagrangian, CAPU dual update, entropy viscosity,

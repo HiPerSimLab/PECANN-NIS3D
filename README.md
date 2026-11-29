@@ -9,17 +9,18 @@ The solver trains a neural network on the incompressible Navier-Stokes equations
 the pressure-Poisson equation is the objective, and continuity, momentum and the boundary conditions are
 constraints of an augmented Lagrangian (PECANN with the constraint-adaptive penalty update, CAPU). Each
 example uses the settings of the paper; please see the paper for the set-ups and the discussion.
+The code is released under the [MIT License](LICENSE).
 
-## Paper → code
+## Examples
 
-| Paper | Case | Folder |
+| Case | Backend | Folder |
 |---|---|---|
-| Sec. 3.1, App. A, B, D | Lid-driven cavity, Re 2500 / 5000 / 7500, ablation | [`pytorch/examples/lid_driven_cavity`](pytorch/examples/lid_driven_cavity) |
-| Sec. 3.2 | Steady flow past a cylinder, Re 40 | [`pytorch/examples/cylinder_steady_re40`](pytorch/examples/cylinder_steady_re40) |
-| Sec. 3.3 | Backward-facing step, Re 800 (JAX) | [`jax/examples/backward_facing_step_re800`](jax/examples/backward_facing_step_re800) |
-| Sec. 3.4 | 3D Beltrami flow | [`pytorch/examples/beltrami_3d`](pytorch/examples/beltrami_3d) |
-| Sec. 3.5 | Unsteady flow past a cylinder, Re 100 | [`pytorch/examples/cylinder_unsteady_re100`](pytorch/examples/cylinder_unsteady_re100) |
-| App. C | PyTorch vs JAX cost | [`pytorch/examples/lid_driven_cavity`](pytorch/examples/lid_driven_cavity) and [`jax/examples/lid_driven_cavity`](jax/examples/lid_driven_cavity) |
+| Lid-driven cavity, Re 2500 / 5000 / 7500 | PyTorch | [`pytorch/examples/lid_driven_cavity`](pytorch/examples/lid_driven_cavity) |
+| Steady flow past a cylinder, Re 40 | PyTorch | [`pytorch/examples/cylinder_steady_re40`](pytorch/examples/cylinder_steady_re40) |
+| Unsteady flow past a cylinder, Re 100 | PyTorch | [`pytorch/examples/cylinder_unsteady_re100`](pytorch/examples/cylinder_unsteady_re100) |
+| 3D Beltrami flow (unsteady) | PyTorch | [`pytorch/examples/beltrami_3d`](pytorch/examples/beltrami_3d) |
+| Backward-facing step, Re 800 | JAX | [`jax/examples/backward_facing_step_re800`](jax/examples/backward_facing_step_re800) |
+| Lid-driven cavity | JAX | [`jax/examples/lid_driven_cavity`](jax/examples/lid_driven_cavity) |
 
 `pytorch/` holds the solver used for the paper (package `nis3d`) and its examples; `jax/` holds the two
 JAX cases (see [`jax/README.md`](jax/README.md)).
@@ -61,7 +62,3 @@ Each run folder holds `manifest.json` (settings, versions, git commit), `logs/`,
   doi     = {10.1016/j.cma.2026.119611}
 }
 ```
-
-## License
-
-MIT, see [LICENSE](LICENSE).

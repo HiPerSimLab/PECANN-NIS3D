@@ -34,11 +34,11 @@ identical steps.
 
 ## Lid-driven cavity
 
-The same problem as the PyTorch cavity example, with 20000 interior points and 256 boundary points per edge,
-trained for 1e5 epochs. JAX compiles the whole training step (the residuals with their nested derivatives, the
+The same problem as the PyTorch cavity example. JAX compiles the whole training step (the residuals with their nested derivatives, the
 loss and its gradient, and the optimizer update), which removes most of the interpreter and kernel-launch
-overhead of PyTorch without changing the algorithm. In the paper, this made the training roughly three to four
-times faster than PyTorch on a single NVIDIA A100 node.
+overhead of PyTorch without changing the algorithm. 
+
+In the paper, this made the training roughly three to four times faster than PyTorch on a single NVIDIA A100 node.
 
 ```bash
 cd examples/lid_driven_cavity

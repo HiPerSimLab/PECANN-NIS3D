@@ -1,0 +1,41 @@
+# Reference cross-channel profile at x = 3 for BFS Re = 800.
+# Source: Erturk (2008) Table 2 at x/h = 6.
+#
+# Coordinate mapping: Erturk uses y/h (h = step height), y/h in [0, 2].
+# The grid running 0.00 -> 2.00 means H/h = 2, i.e. expansion ratio 2 --
+# the Gartling geometry. With h = 0.5 in our units:
+#     x        = 6 * h        = 3.0
+#     y_ours   = (y/h) / 2 - 0.5
+# So this station is ONLY valid for expansion_ratio = 2.0.
+#
+# Paper's v column header is "v (x 10^-1)" -- note this is 10^-1 here,
+# whereas Tables 3 (x/h=14) and 4 (x/h=30) use 10^-2. The multiplication
+# has been applied, so v below is the RAW physical value. Sanity check:
+# |v|max = 0.038 at x=3 vs 0.0070 at x=7 vs 0.0018 at x=15 -- decaying
+# downstream as the flow straightens, which is what we expect.
+#
+# x = 3 sits INSIDE the primary recirculation (x1 ~ 6.10), so u < 0 near
+# the bottom wall -- see rows y <= -0.20.
+#
+# Columns: y  u  v
+ 0.50    0.0000    0.00000
+ 0.45    0.2824   -0.00263
+ 0.40    0.5963   -0.00909
+ 0.35    0.8987   -0.01737
+ 0.30    1.1459   -0.02565
+ 0.25    1.3069   -0.03245
+ 0.20    1.3663   -0.03684
+ 0.15    1.3205   -0.03827
+ 0.10    1.1773   -0.03651
+ 0.05    0.9615   -0.03167
+ 0.00    0.7148   -0.02455
+-0.05    0.4786   -0.01654
+-0.10    0.2770   -0.00902
+-0.15    0.1157   -0.00287
+-0.20   -0.0079    0.00151
+-0.25   -0.0965    0.00399
+-0.30   -0.1501    0.00468
+-0.35   -0.1668    0.00391
+-0.40   -0.1459    0.00231
+-0.45   -0.0889    0.00071
+-0.50    0.0000    0.00000

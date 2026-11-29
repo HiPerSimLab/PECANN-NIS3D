@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nis3d"
+version = "0.1.0"
+description = "PECANN-NIS3D: a physics-constrained neural solver for incompressible flows"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Qifeng Hu"}]
+dependencies = [
+    "pecann-capu @ https://github.com/HiPerSimLab/PECANN-CAPU/archive/9cd5c236c6ccc961c566ec7756fefb91c626de74.tar.gz",
+    "torch>=2.0",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "tqdm",
+]
+
+[tool.setuptools.packages.find]
+include = ["nis3d*"]

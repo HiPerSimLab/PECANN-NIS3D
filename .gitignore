@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+
+# Run outputs
+**/runs/
+**/logs/
+**/pic/
+job*.out
+job*.err
+slurm-*.out
+
+# Large binaries / data
+*.pt
+*.pth
+*.pkl
+*.npy
+*.npz
+*.dat
+!**/reference_data/*.dat

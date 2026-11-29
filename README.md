@@ -1,0 +1,67 @@
+# PECANN-NIS3D
+
+Code for the paper
+
+> Q. Hu, I. Senocak, *A physics-constrained neural solver for incompressible flows without labeled data*,
+> Computer Methods in Applied Mechanics and Engineering (2026). https://doi.org/10.1016/j.cma.2026.119611
+
+The solver trains a neural network on the incompressible Navier-Stokes equations without labeled data:
+the pressure-Poisson equation is the objective, and continuity, momentum and the boundary conditions are
+constraints of an augmented Lagrangian (PECANN with the constraint-adaptive penalty update, CAPU). Each
+example uses the settings of the paper; please see the paper for the set-ups and the discussion.
+
+## Paper → code
+
+| Paper | Case | Folder |
+|---|---|---|
+| Sec. 3.1, App. A, B, D | Lid-driven cavity, Re 2500 / 5000 / 7500, ablation | [`pytorch/examples/lid_driven_cavity`](pytorch/examples/lid_driven_cavity) |
+| Sec. 3.2 | Steady flow past a cylinder, Re 40 | [`pytorch/examples/cylinder_steady_re40`](pytorch/examples/cylinder_steady_re40) |
+| Sec. 3.3 | Backward-facing step, Re 800 (JAX) | [`jax/examples/backward_facing_step_re800`](jax/examples/backward_facing_step_re800) |
+| Sec. 3.4 | 3D Beltrami flow | [`pytorch/examples/beltrami_3d`](pytorch/examples/beltrami_3d) |
+| Sec. 3.5 | Unsteady flow past a cylinder, Re 100 | [`pytorch/examples/cylinder_unsteady_re100`](pytorch/examples/cylinder_unsteady_re100) |
+| App. C | PyTorch vs JAX cost | [`pytorch/examples/lid_driven_cavity`](pytorch/examples/lid_driven_cavity) and [`jax/examples/lid_driven_cavity`](jax/examples/lid_driven_cavity) |
+
+`pytorch/` holds the solver used for the paper (package `nis3d`) and its examples; `jax/` holds the two
+JAX cases (see [`jax/README.md`](jax/README.md)).
+
+## Install (PyTorch)
+
+```bash
+git clone https://github.com/QifengHu/PECANN-NIS3D.git
+cd PECANN-NIS3D/pytorch
+pip install -e .
+```
+
+This also installs [PECANN-CAPU](https://github.com/HiPerSimLab/PECANN-CAPU). A GPU is recommended; all
+runs use float64.
+
+## Run
+
+Each example folder has a `main.py` (one run with the paper settings; the usage is at the top of the file),
+a `run.slurm` (the paper's runs as Slurm jobs; add your partition/account) and a `postprocess.py` (figures
+and the paper's numbers from a run folder). For example:
+
+```bash
+cd pytorch/examples/lid_driven_cavity
+python main.py --trial 1                 # -> runs/re2500_pp_fourier_adaptive_t1/
+python main.py --help                    # every setting can be changed from the command line
+python postprocess.py runs/re2500_pp_fourier_adaptive_t1
+```
+
+Each run folder holds `manifest.json` (settings, versions, git commit), `logs/`, `pic/` and the checkpoints.
+
+## Citation
+
+```bibtex
+@article{hu2026pecann,
+  title   = {A physics-constrained neural solver for incompressible flows without labeled data},
+  author  = {Hu, Qifeng and Senocak, Inanc},
+  journal = {Computer Methods in Applied Mechanics and Engineering},
+  year    = {2026},
+  doi     = {10.1016/j.cma.2026.119611}
+}
+```
+
+## License
+
+MIT, see [LICENSE](LICENSE).

@@ -11,6 +11,14 @@ constraints of an augmented Lagrangian (PECANN with the constraint-adaptive pena
 example uses the settings of the paper; please see the paper for the set-ups and the discussion.
 The code is released under the [MIT License](LICENSE).
 
+<p align="center">
+  <img src="assets/cylinder_re100.gif" width="600" alt="Vortex shedding behind a cylinder at Re 100: vorticity and lift coefficient">
+</p>
+
+Unsteady flow past a cylinder at Re 100 (from the paper): vorticity (top) and lift coefficient compared with
+Ansys Fluent (bottom). Vortex shedding starts without external perturbations. The Fluent time (blue labels) is
+shifted by 41 dimensionless time units to align the two curves.
+
 ## Examples
 
 | Case | Backend | Folder |

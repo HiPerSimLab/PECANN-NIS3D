@@ -3,7 +3,7 @@
 Code for the paper
 
 > Q. Hu, I. Senocak, *A physics-constrained neural solver for incompressible flows without labeled data*,
-> Computer Methods in Applied Mechanics and Engineering (2026). https://doi.org/10.1016/j.cma.2026.119611
+> Computer Methods in Applied Mechanics and Engineering 464 (2027) 119611. https://doi.org/10.1016/j.cma.2026.119611
 
 The solver trains a neural network on the incompressible Navier-Stokes equations without labeled data:
 the pressure-Poisson equation is the objective, and continuity, momentum and the boundary conditions are
@@ -62,11 +62,15 @@ Each run folder holds `manifest.json` (settings, versions, git commit), `logs/`,
 ## Citation
 
 ```bibtex
-@article{hu2026pecann,
+@article{HU2027119611,
   title   = {A physics-constrained neural solver for incompressible flows without labeled data},
-  author  = {Hu, Qifeng and Senocak, Inanc},
+  author  = {Qifeng Hu and Inanc Senocak},
   journal = {Computer Methods in Applied Mechanics and Engineering},
-  year    = {2026},
-  doi     = {10.1016/j.cma.2026.119611}
+  volume  = {464},
+  pages   = {119611},
+  year    = {2027},
+  issn    = {0045-7825},
+  doi     = {10.1016/j.cma.2026.119611},
+  url     = {https://www.sciencedirect.com/science/article/pii/S0045782526008820}
 }
 ```

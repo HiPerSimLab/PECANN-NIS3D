@@ -12,7 +12,9 @@ example uses the settings of the paper; please see the paper for the set-ups and
 The code is released under the [MIT License](LICENSE).
 
 <p align="center">
-  <img src="assets/cylinder_re100.gif" width="600" alt="Vortex shedding behind a cylinder at Re 100: vorticity and lift coefficient">
+   <video src="cylinder_re100_hq.mp4" autoplay loop muted playsinline width="500"></video>
+  
+  [//]: #(<img src="assets/cylinder_re100.gif" width="600" alt="Vortex shedding behind a cylinder at Re 100: vorticity and lift coefficient">)
 </p>
 
 Unsteady flow past a cylinder at Reynolds number of 100 (from the paper): vorticity contours (top) and lift coefficient compared with

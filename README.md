@@ -5,9 +5,9 @@ Code for the paper
 > Q. Hu, I. Senocak, *A physics-constrained neural solver for incompressible flows without labeled data*,
 > Computer Methods in Applied Mechanics and Engineering 464 (2027) 119611. https://doi.org/10.1016/j.cma.2026.119611
 
-The solver trains a neural network on the incompressible Navier-Stokes equations without labeled data:
-the pressure-Poisson equation is the objective, and continuity, momentum and the boundary conditions are
-constraints of an augmented Lagrangian (PECANN with the constraint-adaptive penalty update, CAPU). Each
+The neural solver trains a neural network on the incompressible form of the three-dimensional Navier-Stokes equations without labeled data as a constrained optimization problem:
+the residual of the pressure-Poisson equation serves as the objective function. Continuity and momentum equations and the boundary conditions are
+constraints of an augmented Lagrangian (PECANN framework with the constraint-adaptive penalty update (CAPU) algorithm). Each
 example uses the settings of the paper; please see the paper for the set-ups and the discussion.
 The code is released under the [MIT License](LICENSE).
 
@@ -15,19 +15,19 @@ The code is released under the [MIT License](LICENSE).
   <img src="assets/cylinder_re100.gif" width="600" alt="Vortex shedding behind a cylinder at Re 100: vorticity and lift coefficient">
 </p>
 
-Unsteady flow past a cylinder at Re 100 (from the paper): vorticity (top) and lift coefficient compared with
-Ansys Fluent (bottom). Vortex shedding starts without external perturbations. The Fluent time (blue labels) is
+Unsteady flow past a cylinder at Reynolds number of 100 (from the paper): vorticity contours (top) and lift coefficient compared with
+Ansys Fluent (bottom). Vortex shedding starts spontaneously without any external perturbations. The time coordinate for the Fluent results (blue labels) is
 shifted by 41 dimensionless time units to align the two curves.
 
 ## Examples
 
 | Case | Backend | Folder |
 |---|---|---|
-| Lid-driven cavity, Re 2500 / 5000 / 7500 | PyTorch | [`pytorch/examples/lid_driven_cavity`](pytorch/examples/lid_driven_cavity) |
-| Steady flow past a cylinder, Re 40 | PyTorch | [`pytorch/examples/cylinder_steady_re40`](pytorch/examples/cylinder_steady_re40) |
-| Unsteady flow past a cylinder, Re 100 | PyTorch | [`pytorch/examples/cylinder_unsteady_re100`](pytorch/examples/cylinder_unsteady_re100) |
+| Lid-driven cavity, Re = 2500 / 5000 / 7500 | PyTorch | [`pytorch/examples/lid_driven_cavity`](pytorch/examples/lid_driven_cavity) |
+| Steady flow past a cylinder, Re=40 | PyTorch | [`pytorch/examples/cylinder_steady_re40`](pytorch/examples/cylinder_steady_re40) |
+| Unsteady flow past a cylinder, Re=100 | PyTorch | [`pytorch/examples/cylinder_unsteady_re100`](pytorch/examples/cylinder_unsteady_re100) |
 | 3D Beltrami flow (unsteady) | PyTorch | [`pytorch/examples/beltrami_3d`](pytorch/examples/beltrami_3d) |
-| Backward-facing step, Re 800 | JAX | [`jax/examples/backward_facing_step_re800`](jax/examples/backward_facing_step_re800) |
+| Backward-facing step, Re=800 | JAX | [`jax/examples/backward_facing_step_re800`](jax/examples/backward_facing_step_re800) |
 | Lid-driven cavity | JAX | [`jax/examples/lid_driven_cavity`](jax/examples/lid_driven_cavity) |
 
 `pytorch/` holds the solver used for the paper (package `nis3d`) and its examples; `jax/` holds the two
@@ -36,7 +36,7 @@ JAX cases (see [`jax/README.md`](jax/README.md)).
 ## Install (PyTorch)
 
 ```bash
-git clone https://github.com/QifengHu/PECANN-NIS3D.git
+git clone https://github.com/HiPerSimLab/PECANN-NIS3D.git
 cd PECANN-NIS3D/pytorch
 pip install -e .
 ```
@@ -62,7 +62,7 @@ Each run folder holds `manifest.json` (settings, versions, git commit), `logs/`,
 ## Citation
 
 ```bibtex
-@article{HU2027119611,
+@article{PECANN_NIS3D,
   title   = {A physics-constrained neural solver for incompressible flows without labeled data},
   author  = {Qifeng Hu and Inanc Senocak},
   journal = {Computer Methods in Applied Mechanics and Engineering},

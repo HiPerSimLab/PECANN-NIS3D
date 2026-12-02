@@ -59,7 +59,7 @@ python postprocess.py runs/re2500_pp_fourier_adaptive_t1
 
 Each run folder holds `manifest.json` (settings, versions, git commit), `logs/`, `pic/` and the checkpoints.
 
-## Citation
+## Citations
 
 ```bibtex
 @article{PECANN_NIS3D,
@@ -73,4 +73,39 @@ Each run folder holds `manifest.json` (settings, versions, git commit), `logs/`,
   doi     = {10.1016/j.cma.2026.119611},
   url     = {https://www.sciencedirect.com/science/article/pii/S0045782526008820}
 }
+@article{PECANN_CAPU,
+title = {Conditionally adaptive augmented Lagrangian method for physics-informed learning of forward and inverse problems},
+author = {Qifeng Hu and Shamsulhaq Basir and Inanc Senocak},
+journal = {Computer Methods in Applied Mechanics and Engineering},
+volume = {456},
+pages = {118953},
+year = {2026},
+issn = {0045-7825},
+doi = {https://doi.org/10.1016/j.cma.2026.118953},
+url = {https://www.sciencedirect.com/science/article/pii/S0045782526002264}
+}
+@article{PECANN_DDM,
+title = {Non-overlapping, Schwarz-type domain decomposition method for physics and equality constrained artificial neural networks},
+author = {Qifeng Hu and Shamsulhaq Basir and Inanc Senocak},
+journal = {Computer Methods in Applied Mechanics and Engineering},
+volume = {436},
+pages = {117706},
+year = {2025},
+issn = {0045-7825},
+doi = {https://doi.org/10.1016/j.cma.2024.117706},
+url = {https://www.sciencedirect.com/science/article/pii/S0045782524009605}
+}
+@article{PECANN,
+title = {Physics and equality constrained artificial neural networks: Application to forward and inverse problems with multi-fidelity data fusion},
+author = {Shamsulhaq Basir and Inanc Senocak},
+journal = {Journal of Computational Physics},
+volume = {463},
+pages = {111301},
+year = {2022},
+issn = {0021-9991},
+doi = {https://doi.org/10.1016/j.jcp.2022.111301},
+url = {https://www.sciencedirect.com/science/article/pii/S0021999122003631}
+}
 ```
+
+
